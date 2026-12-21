@@ -142,6 +142,14 @@ def build(spec, rows: List[Any], stem: str) -> bytes:
         data_file, out = folder / "data.json", folder / "out.xls"
         data_file.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
         _ensure_office(soffice)
+        try:
+            return _run(python, data_file, out, stem)
+        finally:
+            _stop_office()      # 常駐させない: 無料枠 (メモリ 512MB) で落ちて 502 になるのを避ける
+
+
+def _run(python: str, data_file: Path, out: Path, stem: str) -> bytes:
+    if True:
         child = subprocess.Popen(
             [python, "-I", str(SCRIPT), str(TEMPLATE), str(out), str(data_file), str(VBA_DIR)],
             stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, start_new_session=True)

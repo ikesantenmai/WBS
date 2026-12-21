@@ -5,3 +5,6 @@ services:
     runtime: docker
     plan: free
     healthCheckPath: /api/meta
+    envVars:
+      - key: WBSGEN_KM
+        value: "1"

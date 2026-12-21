@@ -431,8 +431,7 @@ def _finish(output: "Output", data: bytes, language: str) -> bytes:
 @app.on_event("startup")
 def _warm_up() -> None:
     """km 形式が有効なら、LibreOffice を先に起動しておく (別スレッド)。"""
-    import threading
-    threading.Thread(target=km.warm, daemon=True).start()
+    return          # 常駐させるとメモリ不足で 502 になるので、書き出しのたびに起動する
 
 
 @app.middleware("http")
