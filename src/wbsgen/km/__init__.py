@@ -10,6 +10,7 @@
 from __future__ import annotations
 
 import atexit
+import functools
 import json
 import os
 import shutil
@@ -82,6 +83,7 @@ def available() -> bool:
     return convert.available() and uno_python() is not None
 
 
+@functools.lru_cache(maxsize=None)
 def uno_python() -> Optional[str]:
     """``import uno`` できる python。環境変数 ``WBSGEN_UNO_PYTHON``、次にシステムの python3。"""
     candidates = [os.environ.get("WBSGEN_UNO_PYTHON"), "/usr/bin/python3",
